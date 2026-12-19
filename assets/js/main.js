@@ -144,7 +144,7 @@ const TRANSLATIONS = {
 };
 
 function applyLanguage(language) {
-  const selected = TRANSLATIONS[language] ? language : "en";
+  const selected = TRANSLATIONS[language] ? language : "bn";
   const text = TRANSLATIONS[selected];
 
   document.documentElement.lang = selected;
@@ -200,7 +200,8 @@ function applyLanguage(language) {
   if (typeof applyInvitationDetails === "function") applyInvitationDetails();
 
   try {
-    window.localStorage.setItem("invitation-language", selected);
+    // A newer storage key resets previously saved choices back to Bangla.
+    window.localStorage.setItem("invitation-language-v2", selected);
   } catch (error) {
     // Language still changes for this visit when storage is unavailable.
   }
@@ -211,11 +212,11 @@ function setupLanguageSwitcher() {
     button.addEventListener("click", () => applyLanguage(button.dataset.lang));
   });
 
-  let savedLanguage = "en";
+  let savedLanguage = "bn";
   try {
-    savedLanguage = window.localStorage.getItem("invitation-language") || "en";
+    savedLanguage = window.localStorage.getItem("invitation-language-v2") || "bn";
   } catch (error) {
-    savedLanguage = "en";
+    savedLanguage = "bn";
   }
   applyLanguage(savedLanguage);
 }
