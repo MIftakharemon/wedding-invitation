@@ -16,45 +16,14 @@ Then visit `http://localhost:8000`.
 
 This is a plain static site. Upload the full folder to Vercel, Netlify, GitHub Pages, Cloudflare Pages, or any normal web hosting. No build step is needed.
 
-## Add the wedding and reception details later
+## Wedding and reception details
 
-Open `assets/js/main.js` and fill the values at the top of the file:
+The details are set at the top of `assets/js/main.js` in `INVITATION_DETAILS`, with English and Bangla labels.
 
-```js
-const INVITATION_DETAILS = {
-  dateISO: "",
-  weddingDateLabel: "",
-  weddingTimeLabel: "",
-  weddingVenueName: "",
-  weddingVenueAddress: "",
-  weddingMapUrl: "",
-  receptionDateLabel: "",
-  receptionTimeLabel: "",
-  receptionVenueName: "",
-  receptionVenueAddress: "",
-  receptionMapUrl: ""
-};
-```
+Wedding: Monday, 21 December 2026 at 2:00 PM, Aliganj, Hajiganj, Chandpur.
+Reception: Tuesday, 22 December 2026 at 2:00 PM, Suchipara, Shahrasti, Chandpur.
 
-Example:
-
-```js
-const INVITATION_DETAILS = {
-  dateISO: "2027-01-15T19:00:00+06:00",
-  weddingDateLabel: "Friday, 15 January 2027",
-  weddingTimeLabel: "7:00 PM onwards",
-  weddingVenueName: "Wedding venue name here",
-  weddingVenueAddress: "Full wedding venue address here",
-  weddingMapUrl: "https://maps.google.com/...",
-  receptionDateLabel: "Sunday, 17 January 2027",
-  receptionTimeLabel: "7:00 PM onwards",
-  receptionVenueName: "Reception venue name here",
-  receptionVenueAddress: "Full reception venue address here",
-  receptionMapUrl: "https://maps.google.com/..."
-};
-```
-
-Set `dateISO` to the first celebration. When it is filled, the countdown appears automatically. When a map URL is filled, that event map button appears automatically.
+The countdown counts to the wedding. Each event card has a Google Maps search link for its address.
 
 ## Background sound
 

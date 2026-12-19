@@ -8,17 +8,25 @@
   Example dateISO value: "2027-01-15T19:00:00+06:00"
 */
 const INVITATION_DETAILS = {
-  dateISO: "",
-  weddingDateLabel: "",
-  weddingTimeLabel: "",
-  weddingVenueName: "",
-  weddingVenueAddress: "",
-  weddingMapUrl: "",
-  receptionDateLabel: "",
-  receptionTimeLabel: "",
-  receptionVenueName: "",
-  receptionVenueAddress: "",
-  receptionMapUrl: ""
+  dateISO: "2026-12-21T14:00:00+06:00",
+  weddingDateLabel: "Monday, 21 December 2026",
+  weddingDateLabelBn: "সোমবার, ২১ ডিসেম্বর ২০২৬",
+  weddingTimeLabel: "2:00 PM",
+  weddingTimeLabelBn: "দুপুর ২টা",
+  weddingVenueName: "Aliganj",
+  weddingVenueNameBn: "আলিগঞ্জ",
+  weddingVenueAddress: "Hajiganj, Chandpur",
+  weddingVenueAddressBn: "হাজিগঞ্জ, চাঁদপুর",
+  weddingMapUrl: "https://www.google.com/maps/search/?api=1&query=Aliganj%2C+Hajiganj%2C+Chandpur",
+  receptionDateLabel: "Tuesday, 22 December 2026",
+  receptionDateLabelBn: "মঙ্গলবার, ২২ ডিসেম্বর ২০২৬",
+  receptionTimeLabel: "2:00 PM",
+  receptionTimeLabelBn: "দুপুর ২টা",
+  receptionVenueName: "Suchipara",
+  receptionVenueNameBn: "সুচিপাড়া",
+  receptionVenueAddress: "Shahrasti, Chandpur",
+  receptionVenueAddressBn: "শাহরাস্তি, চাঁদপুর",
+  receptionMapUrl: "https://www.google.com/maps/search/?api=1&query=Suchipara%2C+Shahrasti%2C+Chandpur"
 };
 
 const cover = document.getElementById("cover");
@@ -136,7 +144,7 @@ const TRANSLATIONS = {
 };
 
 function applyLanguage(language) {
-  const selected = TRANSLATIONS[language] ? language : "bn";
+  const selected = TRANSLATIONS[language] ? language : "en";
   const text = TRANSLATIONS[selected];
 
   document.documentElement.lang = selected;
@@ -189,9 +197,10 @@ function applyLanguage(language) {
   });
 
   if (typeof updateSoundButton === "function") updateSoundButton();
+  if (typeof applyInvitationDetails === "function") applyInvitationDetails();
 
   try {
-    window.localStorage.setItem("invitation-language-v2", selected);
+    window.localStorage.setItem("invitation-language", selected);
   } catch (error) {
     // Language still changes for this visit when storage is unavailable.
   }
@@ -202,27 +211,27 @@ function setupLanguageSwitcher() {
     button.addEventListener("click", () => applyLanguage(button.dataset.lang));
   });
 
-  // Default to Bengali so every visitor sees the Bangla invitation first.
-  // A newer storage key ignores previously saved choices and resets to Bangla.
-  let savedLanguage = "bn";
+  let savedLanguage = "en";
   try {
-    savedLanguage = window.localStorage.getItem("invitation-language-v2") || "bn";
+    savedLanguage = window.localStorage.getItem("invitation-language") || "en";
   } catch (error) {
-    savedLanguage = "bn";
+    savedLanguage = "en";
   }
   applyLanguage(savedLanguage);
 }
 
 function applyInvitationDetails() {
+  const isBangla = document.documentElement.lang === "bn";
+  const pick = (english, bangla) => (isBangla && bangla ? bangla : english);
   const fields = [
-    ["weddingDate", INVITATION_DETAILS.weddingDateLabel],
-    ["weddingTime", INVITATION_DETAILS.weddingTimeLabel],
-    ["weddingVenue", INVITATION_DETAILS.weddingVenueName],
-    ["weddingAddress", INVITATION_DETAILS.weddingVenueAddress],
-    ["receptionDate", INVITATION_DETAILS.receptionDateLabel],
-    ["receptionTime", INVITATION_DETAILS.receptionTimeLabel],
-    ["receptionVenue", INVITATION_DETAILS.receptionVenueName],
-    ["receptionAddress", INVITATION_DETAILS.receptionVenueAddress]
+    ["weddingDate", pick(INVITATION_DETAILS.weddingDateLabel, INVITATION_DETAILS.weddingDateLabelBn)],
+    ["weddingTime", pick(INVITATION_DETAILS.weddingTimeLabel, INVITATION_DETAILS.weddingTimeLabelBn)],
+    ["weddingVenue", pick(INVITATION_DETAILS.weddingVenueName, INVITATION_DETAILS.weddingVenueNameBn)],
+    ["weddingAddress", pick(INVITATION_DETAILS.weddingVenueAddress, INVITATION_DETAILS.weddingVenueAddressBn)],
+    ["receptionDate", pick(INVITATION_DETAILS.receptionDateLabel, INVITATION_DETAILS.receptionDateLabelBn)],
+    ["receptionTime", pick(INVITATION_DETAILS.receptionTimeLabel, INVITATION_DETAILS.receptionTimeLabelBn)],
+    ["receptionVenue", pick(INVITATION_DETAILS.receptionVenueName, INVITATION_DETAILS.receptionVenueNameBn)],
+    ["receptionAddress", pick(INVITATION_DETAILS.receptionVenueAddress, INVITATION_DETAILS.receptionVenueAddressBn)]
   ];
 
   fields.forEach(([id, value]) => {

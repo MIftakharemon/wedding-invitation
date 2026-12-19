@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -87,8 +87,8 @@
   <canvas id="petals" aria-hidden="true"></canvas>
 
   <div class="language-switcher" role="group" aria-label="Language">
-    <button type="button" data-lang="en" aria-pressed="false">EN</button>
-    <button type="button" data-lang="bn" aria-pressed="true">বাংলা</button>
+    <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
   </div>
 
   <button class="sound-toggle is-on" id="soundToggle" type="button" aria-pressed="true" aria-label="Turn sound off" title="Sound">
@@ -117,11 +117,9 @@
         <svg class="cover-sprig cover-sprig-left" aria-hidden="true"><use href="#sprig"></use></svg>
         <svg class="cover-sprig cover-sprig-right" aria-hidden="true"><use href="#sprig"></use></svg>
 
-        <div class="monogram" aria-hidden="true">
-          <span>I</span>
-          <i></i>
-          <span>M</span>
-        </div>
+        <figure class="cover-image-3d">
+          <img src="assets/img/reception-lantern-3d.webp" alt="Golden reception lantern with emerald green glass and white flowers" data-i18n-alt="lanternAlt" width="1000" height="1000" fetchpriority="high">
+        </figure>
 
         <p class="eyebrow" data-i18n="coverEyebrow">The Wedding and Reception Of</p>
 
@@ -135,6 +133,7 @@
         <svg class="flourish" aria-hidden="true"><use href="#flourish"></use></svg>
 
         <p class="cover-note" data-i18n-html="coverNote">You are warmly invited to celebrate our<br>wedding and reception with us.</p>
+
 
         <span class="open-button-wrap">
           <button class="open-button" id="openInvitation" type="button">
